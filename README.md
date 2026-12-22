@@ -36,3 +36,7 @@ The `value` property is a comma-separated string and `tags` is an array. The `ma
 This remaster builds on the concept and source project [`agile8118/tags-input`](https://github.com/agile8118/tags-input), itself associated with the upstream [`developit/tags-input`](https://github.com/developit/tags-input) project. Original MIT notices are retained in [`LICENSE`](LICENSE), including the required copyright notice for Jason Miller. The retained legacy implementation under `src/` and bundled legacy files remain subject to that notice. New remaster code is also provided under the MIT License; see `LICENSE` for terms.
 
 This is an independent community remaster, not an official release of the original project or its author.
+
+## Tests and releases
+
+Run the unit suite locally with `npm ci` followed by `npm test`. The tests use Node's built-in test runner and jsdom; no browser binary is needed. GitHub Actions runs the suite on Node.js 20 and 22 for pushes to `main`, pull requests targeting `main`, and manual workflow dispatches. To publish a GitHub Release with an attached npm package archive, push a version tag such as `v2.1.0`; the release job runs only after the test matrix passes.

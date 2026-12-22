@@ -5,12 +5,15 @@
   "description": "A lightweight accessible tag editor Web Component, remastered from tags-input.",
   "type": "module",
   "scripts": {
-    "test": "node --check tag-editor.js",
+    "test": "node --test",
     "serve": "python3 -m http.server 4173"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/dordrai166-bot/tagcraft-remaster.git"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
   }
 }
