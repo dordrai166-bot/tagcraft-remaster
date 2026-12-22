@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f2">
+  <meta name="description" content="A small, accessible, dependency-free tag editor for the web.">
+  <title>Tagcraft — thoughtful tags, effortlessly</title>
+  <link rel="stylesheet" href="tagcraft.css">
+  <script type="module" src="tag-editor.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">t.</span> tagcraft</a><span class="version">VANILLA WEB COMPONENT</span></header>
+    <section class="hero">
+      <p class="eyebrow">A tiny tool for a tidier web</p>
+      <h1>Thoughtful tags,<br><em>effortlessly.</em></h1>
+      <p class="intro">A lightweight, accessible tag editor built for real forms. No dependencies, no framework lock-in—just a better way to collect ideas.</p>
+      <div class="editor-card">
+        <label for="topics">Project topics</label>
+        <p class="hint">Add a few words that describe what you’re working on.</p>
+        <tag-editor id="topics" name="topics" value="design, accessibility" placeholder="Type a tag and press Enter…" max-tags="8" aria-label="Project topics"></tag-editor>
+        <div class="card-foot"><span id="count">2 of 8 tags</span><span>Press <kbd>Enter</kbd> to add</span></div>
+      </div>
+      <div class="output"><span class="output-label">FORM VALUE</span><code id="value">design, accessibility</code><button id="copy" type="button">Copy value</button></div>
+      <div class="features"><article><span class="feature-icon">⌘</span><h2>Keyboard-first</h2><p>Add, navigate, and remove tags without leaving the keyboard.</p></article><article><span class="feature-icon">◉</span><h2>Form-ready</h2><p>Uses a native hidden input so values submit with your form.</p></article><article><span class="feature-icon">✳</span><h2>Zero baggage</h2><p>Plain JavaScript, custom element, and a small footprint.</p></article></div>
+    </section>
+    <footer><span>Made for clear inputs.</span><a href="https://github.com/agile8118/tags-input">Based on tags-input · MIT</a></footer>
+  </main>
+</body>
+</html>

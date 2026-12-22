@@ -1,0 +1,16 @@
+{
+  "name": "tagcraft-remaster",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A lightweight accessible tag editor Web Component, remastered from tags-input.",
+  "type": "module",
+  "scripts": {
+    "test": "node --check tag-editor.js",
+    "serve": "python3 -m http.server 4173"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dordrai166-bot/tagcraft-remaster.git"
+  }
+}
