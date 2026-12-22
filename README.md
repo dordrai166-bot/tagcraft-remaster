@@ -42,7 +42,7 @@ npm ci
 npm test
 ```
 
-Tests use Node's built-in test runner and jsdom. The suite checks value parsing, duplicate handling, limits, keyboard actions, removal controls, events, form value synchronization, and attribute reflection.
+Tests use Node's built-in test runner and jsdom. `npm test` also prints Node's built-in coverage report. The suite covers value parsing and clearing, duplicate handling, zero/fractional/invalid limits, keyboard no-ops and actions, paste behavior, removal controls, events, form-value synchronization, dynamic attributes, demo preview updates, and clipboard success and failure.
 
 ## GitHub Actions
 

@@ -29,7 +29,12 @@ class TagEditor extends HTMLElement {
   set tags(v) { this._tags=this._clean(v); this._sync(); }
   _parse(v) { return this._clean(String(v).split(',')); }
   _clean(values) { const seen=new Set(); return values.map(x=>String(x).trim()).filter(x=>{const k=x.toLocaleLowerCase(); if(!x||seen.has(k))return false; seen.add(k); return true;}).slice(0,this.maxTags); }
-  get maxTags() { return Math.max(1, Number(this.getAttribute('max-tags'))||Infinity); }
+  get maxTags() {
+    const raw=this.getAttribute('max-tags');
+    if(raw===null||raw.trim()==='') return Infinity;
+    const parsed=Number(raw);
+    return Number.isFinite(parsed)&&parsed>=0 ? Math.floor(parsed) : Infinity;
+  }
   _commit(raw) {
     const candidates=String(raw).split(',').map(x=>x.trim()).filter(Boolean); let added=0;
     for(const item of candidates) { if(this._tags.length>=this.maxTags) break; if(!this._tags.some(t=>t.toLocaleLowerCase()===item.toLocaleLowerCase())) {this._tags.push(item); added++;} }
@@ -48,5 +53,26 @@ class TagEditor extends HTMLElement {
   }
 }
 if(!customElements.get('tag-editor')) customElements.define('tag-editor',TagEditor);
-const editor=document.querySelector('#topics');
-if(editor){const count=document.querySelector('#count'),value=document.querySelector('#value'); const update=()=>{count.textContent=`${editor.tags.length} of ${editor.maxTags} tags`; value.textContent=editor.value;}; editor.addEventListener('change',update); update(); document.querySelector('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(editor.value); e.currentTarget.textContent='Copied'; setTimeout(()=>e.currentTarget.textContent='Copy value',1200);}catch{e.currentTarget.textContent='Copy unavailable';}});}
+
+export function initDemo(root = document) {
+  const editor=root.querySelector('#topics');
+  if(!editor) return false;
+  const count=root.querySelector('#count'), value=root.querySelector('#value'), copy=root.querySelector('#copy');
+  if(!count||!value||!copy) return false;
+  const update=()=>{count.textContent=`${editor.tags.length} of ${editor.maxTags} tags`; value.textContent=editor.value;};
+  editor.addEventListener('change',update);
+  update();
+  copy.addEventListener('click',async e=>{
+    const button=e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(editor.value);
+      button.textContent='Copied';
+      setTimeout(()=>{button.textContent='Copy value';},1200);
+    } catch {
+      button.textContent='Copy unavailable';
+    }
+  });
+  return true;
+}
+
+initDemo();
